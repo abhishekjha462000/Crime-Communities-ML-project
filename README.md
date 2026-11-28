@@ -22,6 +22,10 @@
 > on held-out test data, prediction error is **2.49× higher** for communities in the top quartile of
 > `racepctblack`. Predictions are *associative*, not causal. See [Limitations & fairness](#%EF%B8%8F-limitations--fairness).
 
+<p align="center">
+  <img src="screenshots/interface.png" alt="Streamlit app: model configuration sidebar and community profile sliders" width="900">
+</p>
+
 ## 📖 Overview
 
 This project builds a regression model for **`ViolentCrimesPerPop`** (violent crimes per 100K population,
@@ -125,6 +129,12 @@ The interactive demo lets you:
 - 🔀 Explore **counterfactual scenarios** such as poverty reduction or housing rehabilitation.
 - 🔁 Switch to the **race-free sensitivity model** (test R² 0.629) for comparison.
 
+<p align="center">
+  <img src="screenshots/interface_2.png" alt="Streamlit app: point prediction, 90% interval, Q4 flag and counterfactual scenarios table" width="800">
+  <br>
+  <sub><i>Low-crime sample community: prediction 0.103 with interval [0.000, 0.343], and the counterfactual scenarios table.</i></sub>
+</p>
+
 ### Run it locally
 
 ```bash
@@ -152,6 +162,7 @@ Crime-Communities-ML-project/
 ├── requirements.txt
 ├── communities.data          # Raw UCI dataset
 ├── README.txt                # Original UCI dataset documentation & attribute list
+├── screenshots/              # App screenshots used in this README
 ├── data_splits/
 │   ├── dev.pkl               # Development set (1,795 communities)
 │   └── test_LOCKED.pkl       # Lock-box test set (199 communities)
