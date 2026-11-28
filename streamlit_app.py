@@ -180,7 +180,7 @@ with st.expander("Other features (112 columns) — using sample/median values"):
         'feature': other,
         'value': [adjusted.get(f) for f in other],
     })
-    st.dataframe(other_df, height=300, use_container_width=True)
+    st.dataframe(other_df, height=300, width="stretch")
 
 # Build prediction input — coerce to numeric (handles NaN cleanly)
 X_input = pd.DataFrame([adjusted])[features].apply(pd.to_numeric, errors='coerce')
@@ -261,7 +261,7 @@ for intv in artifacts['interventions']:
         'Δ prediction':     f"{y_cf - y_pred:+.4f}",
     })
 
-st.dataframe(pd.DataFrame(cf_records), hide_index=True, use_container_width=True)
+st.dataframe(pd.DataFrame(cf_records), hide_index=True, width="stretch")
 
 st.caption(
     f"For context: the prediction interval width here is **{q_high - q_low:.3f}**. "
@@ -315,7 +315,7 @@ with st.expander("Conformalized Quantile Regression (CQR) — how the intervals 
 with st.expander("Top 25 features by permutation importance"):
     st.dataframe(
         pd.DataFrame(metadata['top_25_features']),
-        hide_index=True, use_container_width=True,
+        hide_index=True, width="stretch",
     )
 
 st.divider()
